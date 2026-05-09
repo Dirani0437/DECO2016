@@ -1,0 +1,366 @@
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --pr:#0A7B68;--pr-lt:#E0F5F1;--pr-bd:#7DD4C5;--pr-dk:#054E42;
+  --lib-c:#1156AB;--lib-bg:#E8F0FD;
+  --rm-c:#266030;--rm-bg:#E8F5EA;
+  --tut-c:#B85A00;--tut-bg:#FFF3E0;
+  --out-c:#0A7B68;--out-bg:#E0F5F1;
+  --lo:#266030;--md:#B85A00;--hi:#B71C1C;
+}
+.wrap{background:var(--color-background-tertiary);display:flex;justify-content:center;padding:22px 12px 32px;min-height:940px;font-family:var(--font-sans),-apple-system,BlinkMacSystemFont,sans-serif}
+.phone{width:390px;height:880px;border:1.5px solid var(--color-border-secondary);border-radius:50px;overflow:hidden;position:relative;background:#F1F2F3}
+.sbar{position:absolute;top:0;left:0;right:0;height:50px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:14px 24px 6px;font-size:13px;font-weight:700;color:#111;z-index:60}
+.sbar-r{display:flex;align-items:center;gap:5px}
+.page{position:absolute;top:0;left:0;right:0;bottom:0;background:#F1F2F3;transform:translateX(110%);transition:transform .33s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;overflow:hidden}
+.page.on{transform:translateX(0)}
+.lhdr{background:#fff;padding:56px 20px 14px;border-bottom:1px solid #EAEAEA;flex-shrink:0}
+.ltop{display:flex;align-items:center;gap:9px;margin-bottom:3px}
+.lapp{font-size:24px;font-weight:800;color:var(--pr-dk);letter-spacing:-.6px}
+.lsub{font-size:12px;color:#9CA3AF;display:flex;align-items:center;gap:5px;margin-bottom:12px}
+.srch{display:flex;align-items:center;gap:9px;background:#F4F5F6;border-radius:12px;padding:10px 14px;font-size:14px;color:#9CA3AF}
+.frow{background:#fff;display:flex;gap:6px;padding:10px 20px;overflow-x:auto;border-bottom:1px solid #EAEAEA;flex-shrink:0;scrollbar-width:none}
+.frow::-webkit-scrollbar{display:none}
+.chip{padding:5px 14px;border-radius:99px;font-size:12px;font-weight:500;border:1.5px solid #E5E7EB;background:#fff;color:#6B7280;cursor:pointer;white-space:nowrap;transition:all .15s;line-height:1.5}
+.chip.on{background:var(--pr-lt);border-color:var(--pr-bd);color:var(--pr-dk)}
+.lbody{flex:1;overflow-y:auto;padding:12px 16px;scrollbar-width:none}
+.lbody::-webkit-scrollbar{display:none}
+.lcnt{font-size:11px;color:#9CA3AF;margin-bottom:10px;letter-spacing:.2px}
+.card{background:#fff;border:1.5px solid #EAEAEA;border-radius:18px;padding:14px 16px;margin-bottom:10px;cursor:pointer;transition:border-color .15s,transform .1s}
+.card:hover{border-color:var(--pr-bd);transform:translateY(-1px)}
+.card:active{transform:translateY(0)}
+.ctop{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:9px}
+.cname{font-size:14px;font-weight:700;color:#111827;line-height:1.3;margin-bottom:5px}
+.cdist{font-size:11px;color:#9CA3AF;display:flex;align-items:center;gap:3px;flex-shrink:0;margin-left:8px}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px}
+.cmeta{display:flex;gap:12px;flex-wrap:wrap;margin-top:2px}
+.mi{display:flex;align-items:center;gap:4px;font-size:12px;color:#6B7280}
+.mi b{color:#111827;font-weight:700}
+.mi.lo{color:var(--lo)}.mi.md{color:var(--md)}.mi.hi{color:var(--hi)}.mi.warn{color:var(--tut-c)}
+.cnav{display:flex;justify-content:flex-end;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid #F3F4F6;font-size:12px;color:var(--pr);gap:4px}
+.addbtn{border:1.5px dashed #D1D5DB;border-radius:18px;padding:16px;text-align:center;cursor:pointer;margin-bottom:16px;transition:border-color .15s}
+.addbtn:hover{border-color:var(--pr-bd)}
+.addbtn p{font-size:12px;color:#9CA3AF;margin-top:4px}
+/* MAP */
+.mhdr{background:#fff;padding:54px 16px 14px;border-bottom:1px solid #EAEAEA;flex-shrink:0}
+.mhdr-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.backbtn{display:inline-flex;align-items:center;gap:5px;background:var(--pr-lt);color:var(--pr-dk);border:1.5px solid var(--pr-bd);border-radius:99px;padding:7px 14px 7px 10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .15s,border-color .15s;flex-shrink:0}
+.backbtn:hover{background:#C8EDE6;border-color:var(--pr)}
+.backbtn:active{background:#B4E3D9}
+.mdst{font-size:14px;font-weight:700;color:#111827;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mdbadge{font-size:11px;font-weight:600;background:var(--pr-lt);color:var(--pr-dk);padding:3px 10px;border-radius:99px;white-space:nowrap;flex-shrink:0}
+.maparea{flex:1;overflow:hidden;position:relative}
+.maparea svg{width:100%;height:100%;display:block}
+.bsheet{background:#fff;border-top:1px solid #EAEAEA;padding:14px 20px 22px;flex-shrink:0}
+.brow{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.bname{font-size:15px;font-weight:800;color:#111827;margin-bottom:5px}
+.gobtn{background:var(--pr);color:#fff;border:none;border-radius:12px;padding:10px 18px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;flex-shrink:0;margin-left:12px;font-family:inherit}
+.smeta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.supd{width:100%;padding:9px;font-size:12px;color:#9CA3AF;border:1.5px dashed #E5E7EB;border-radius:10px;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;font-family:inherit}
+.overlay{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;opacity:0;pointer-events:none;transition:opacity .25s;z-index:80}
+.overlay.show{opacity:1;pointer-events:all}
+.msheet{background:#fff;border-radius:24px 24px 0 0;padding:20px 22px 36px;width:100%;transform:translateY(100%);transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.overlay.show .msheet{transform:translateY(0)}
+.mhandle{width:36px;height:4px;background:#E5E7EB;border-radius:99px;margin:0 auto 20px}
+.mt{font-size:18px;font-weight:800;color:#111827;margin-bottom:3px}
+.ms{font-size:13px;color:#9CA3AF;margin-bottom:20px}
+.flabel{font-size:11px;font-weight:700;color:#6B7280;margin-bottom:6px;text-transform:uppercase;letter-spacing:.6px}
+.fg{margin-bottom:14px}
+.fsel,.finp{width:100%;border:1.5px solid #E5E7EB;border-radius:10px;padding:10px 12px;font-size:14px;color:#111827;background:#fff;outline:none;font-family:inherit;appearance:none}
+.fsel:focus,.finp:focus{border-color:var(--pr-bd)}
+.nopts{display:flex;gap:8px}
+.nopt{flex:1;border:1.5px solid #E5E7EB;border-radius:10px;padding:9px 4px;text-align:center;font-size:12px;font-weight:600;cursor:pointer;color:#6B7280;transition:all .15s}
+.nopt.nlo{border-color:var(--lo);background:#E8F5EA;color:var(--lo)}
+.nopt.nmd{border-color:var(--md);background:#FFF3E0;color:var(--md)}
+.nopt.nhi{border-color:var(--hi);background:#FFEBEE;color:var(--hi)}
+.sbtn{width:100%;background:var(--pr);color:#fff;border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;margin-top:6px;font-family:inherit}
+.toast{position:absolute;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:#111827;color:#fff;font-size:13px;font-weight:600;padding:10px 20px;border-radius:99px;opacity:0;transition:all .3s;white-space:nowrap;z-index:200;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@keyframes dash{to{stroke-dashoffset:-26}}
+@keyframes pulse{0%{r:15;opacity:.5}100%{r:26;opacity:0}}
+</style>
+
+<div class="wrap">
+<div class="phone">
+
+<div class="sbar">
+  <span>9:41</span>
+  <div class="sbar-r">
+    <i class="ti ti-wifi" style="font-size:14px" aria-hidden="true"></i>
+    <i class="ti ti-battery-3" style="font-size:16px" aria-hidden="true"></i>
+  </div>
+</div>
+
+<!-- LIST PAGE -->
+<div class="page on" id="pg-list">
+  <div class="lhdr">
+    <div class="ltop">
+      <i class="ti ti-map-2" style="font-size:22px;color:var(--pr)" aria-hidden="true"></i>
+      <span class="lapp">StudyMap</span>
+    </div>
+    <div class="lsub">
+      <i class="ti ti-current-location" style="font-size:12px;color:var(--pr)" aria-hidden="true"></i>
+      University of Sydney · Spaces updated live
+    </div>
+    <div class="srch">
+      <i class="ti ti-search" style="font-size:16px" aria-hidden="true"></i>
+      Search spaces or buildings…
+    </div>
+  </div>
+  <div class="frow" id="frow">
+    <div class="chip on" data-cat="all">All</div>
+    <div class="chip" data-cat="study_room">Study Rooms</div>
+    <div class="chip" data-cat="library">Libraries</div>
+    <div class="chip" data-cat="tutorial">Tutorial Rooms</div>
+    <div class="chip" data-cat="outdoor">Outdoor</div>
+  </div>
+  <div class="lbody">
+    <div class="lcnt" id="lcnt"></div>
+    <div id="cards"></div>
+    <div class="addbtn" id="addbtn">
+      <i class="ti ti-plus" style="font-size:20px;color:#9CA3AF" aria-hidden="true"></i>
+      <p>Report a new study space</p>
+    </div>
+  </div>
+</div>
+
+<!-- MAP PAGE -->
+<div class="page" id="pg-map">
+  <div class="mhdr">
+    <div class="mhdr-top">
+      <button class="backbtn" id="backbtn" aria-label="Back to list">
+        <i class="ti ti-arrow-left" style="font-size:16px" aria-hidden="true"></i>
+        All spaces
+      </button>
+      <span class="mdst" id="mdst">—</span>
+      <span class="mdbadge" id="mdist">—</span>
+    </div>
+  </div>
+  <div class="maparea">
+    <svg id="svgmap" viewBox="0 0 390 415" xmlns="http://www.w3.org/2000/svg">
+      <rect width="390" height="415" fill="#E8EBE4"/>
+      <rect x="0" y="298" width="390" height="9" fill="#F5F5F0" opacity=".8"/>
+      <rect x="91" y="0" width="9" height="415" fill="#F5F5F0" opacity=".8"/>
+      <rect x="0" y="193" width="390" height="15" fill="#FFFFFF" opacity=".95"/>
+      <rect x="190" y="0" width="15" height="415" fill="#FFFFFF" opacity=".95"/>
+      <line x1="0" y1="200" x2="390" y2="200" stroke="#F0F0E8" stroke-width="1" stroke-dasharray="18 12"/>
+      <line x1="197" y1="0" x2="197" y2="415" stroke="#F0F0E8" stroke-width="1" stroke-dasharray="18 12"/>
+      <rect x="104" y="212" width="82" height="82" rx="3" fill="#C8E6B0" opacity=".75"/>
+      <text x="145" y="257" text-anchor="middle" font-size="8.5" fill="#4A6741" font-family="sans-serif" font-weight="600">The Quad</text>
+      <rect x="214" y="20" width="68" height="28" rx="3" fill="#C8E6B0" opacity=".6"/>
+      <rect x="12" y="22" width="75" height="78" rx="3" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+      <text x="49" y="57" text-anchor="middle" font-size="8.5" fill="#374151" font-family="sans-serif" font-weight="700">Science</text>
+      <text x="49" y="69" text-anchor="middle" font-size="7.5" fill="#9CA3AF" font-family="sans-serif">Complex</text>
+      <rect x="100" y="22" width="86" height="78" rx="3" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+      <text x="143" y="57" text-anchor="middle" font-size="8.5" fill="#374151" font-family="sans-serif" font-weight="700">Student</text>
+      <text x="143" y="69" text-anchor="middle" font-size="7.5" fill="#9CA3AF" font-family="sans-serif">Union</text>
+      <rect x="12" y="110" width="75" height="79" rx="3" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+      <text x="49" y="148" text-anchor="middle" font-size="8.5" fill="#374151" font-family="sans-serif" font-weight="700">ELEC</text>
+      <text x="49" y="160" text-anchor="middle" font-size="7.5" fill="#9CA3AF" font-family="sans-serif">Building A</text>
+      <rect x="209" y="52" width="98" height="137" rx="3" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+      <text x="258" y="116" text-anchor="middle" font-size="8.5" fill="#374151" font-family="sans-serif" font-weight="700">Fisher</text>
+      <text x="258" y="128" text-anchor="middle" font-size="7.5" fill="#9CA3AF" font-family="sans-serif">Library</text>
+      <rect x="315" y="52" width="66" height="137" rx="3" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+      <text x="348" y="116" text-anchor="middle" font-size="8.5" fill="#374151" font-family="sans-serif" font-weight="700">Eng</text>
+      <text x="348" y="128" text-anchor="middle" font-size="7.5" fill="#9CA3AF" font-family="sans-serif">Tower</text>
+      <rect x="12" y="212" width="75" height="82" rx="3" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+      <text x="49" y="251" text-anchor="middle" font-size="8.5" fill="#374151" font-family="sans-serif" font-weight="700">ELEC</text>
+      <text x="49" y="263" text-anchor="middle" font-size="7.5" fill="#9CA3AF" font-family="sans-serif">Building B</text>
+      <rect x="12" y="310" width="75" height="80" rx="3" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+      <text x="49" y="348" text-anchor="middle" font-size="8.5" fill="#374151" font-family="sans-serif" font-weight="700">Social</text>
+      <text x="49" y="360" text-anchor="middle" font-size="7.5" fill="#9CA3AF" font-family="sans-serif">Sciences</text>
+      <rect x="100" y="310" width="86" height="80" rx="3" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+      <text x="143" y="348" text-anchor="middle" font-size="8.5" fill="#374151" font-family="sans-serif" font-weight="700">Law</text>
+      <text x="143" y="360" text-anchor="middle" font-size="7.5" fill="#9CA3AF" font-family="sans-serif">Building</text>
+      <rect x="209" y="212" width="96" height="82" rx="3" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+      <text x="257" y="251" text-anchor="middle" font-size="8.5" fill="#374151" font-family="sans-serif" font-weight="700">DECO</text>
+      <text x="257" y="263" text-anchor="middle" font-size="7.5" fill="#9CA3AF" font-family="sans-serif">Labs</text>
+      <rect x="313" y="212" width="69" height="82" rx="3" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+      <text x="347" y="251" text-anchor="middle" font-size="8.5" fill="#374151" font-family="sans-serif" font-weight="700">Law</text>
+      <text x="347" y="263" text-anchor="middle" font-size="7.5" fill="#9CA3AF" font-family="sans-serif">Library</text>
+      <rect x="209" y="310" width="173" height="80" rx="3" fill="#C8E6B0" opacity=".75"/>
+      <text x="295" y="352" text-anchor="middle" font-size="8.5" fill="#4A6741" font-family="sans-serif" font-weight="600">Victoria Park</text>
+      <path id="route" d="" fill="none" stroke="#0A7B68" stroke-width="4" stroke-dasharray="9 6" opacity="0" style="animation:dash 1.3s linear infinite"/>
+      <g id="odots"></g>
+      <circle id="pulse" cx="197" cy="200" r="15" fill="none" stroke="#1565C0" stroke-width="1.5" opacity="0" style="animation:pulse 1.8s ease-out infinite"/>
+      <circle cx="197" cy="200" r="9" fill="#E3F2FD" stroke="#1565C0" stroke-width="2.5"/>
+      <circle cx="197" cy="200" r="4" fill="#1565C0"/>
+      <text x="197" y="220" text-anchor="middle" font-size="8" fill="#6B7280" font-family="sans-serif">You</text>
+      <g id="dest" opacity="0">
+        <circle id="dc" cx="0" cy="0" r="14" fill="#0A7B68" stroke="#fff" stroke-width="2.5"/>
+        <text id="ds" x="0" y="5" text-anchor="middle" font-size="10" fill="#fff" font-family="sans-serif" font-weight="700">—</text>
+      </g>
+    </svg>
+  </div>
+  <div class="bsheet">
+    <div class="brow">
+      <div>
+        <div class="bname" id="sname">—</div>
+        <div id="sbadge" style="margin-top:4px"></div>
+      </div>
+      <button class="gobtn"><i class="ti ti-navigation" style="font-size:15px" aria-hidden="true"></i>Go</button>
+    </div>
+    <div class="smeta" id="smeta"></div>
+    <button class="supd" id="supd">
+      <i class="ti ti-upload" style="font-size:14px" aria-hidden="true"></i>
+      Update space info
+    </button>
+  </div>
+</div>
+
+<!-- Report Modal -->
+<div class="overlay" id="overlay">
+  <div class="msheet">
+    <div class="mhandle"></div>
+    <div class="mt">Report a Space</div>
+    <div class="ms">Help your fellow students find a spot</div>
+    <div class="fg">
+      <div class="flabel">Space type</div>
+      <select class="fsel"><option>Study Room</option><option>Library Area</option><option>Outdoor / Bench</option></select>
+    </div>
+    <div class="fg">
+      <div class="flabel">Location name</div>
+      <input class="finp" type="text" placeholder="e.g. Fisher Library Level 4 East"/>
+    </div>
+    <div class="fg">
+      <div class="flabel">Seats available</div>
+      <input class="finp" type="number" placeholder="e.g. 8" min="1" style="width:120px"/>
+    </div>
+    <div class="fg">
+      <div class="flabel">Noise level</div>
+      <div class="nopts">
+        <div class="nopt nlo" id="nlo">🔇 Quiet</div>
+        <div class="nopt" id="nmd">🔉 Moderate</div>
+        <div class="nopt" id="nhi">🔊 Loud</div>
+      </div>
+    </div>
+    <button class="sbtn" id="sbtn">Submit Report</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+</div>
+</div>
+
+<script>
+const LOCS=[
+  {id:1,name:"Fisher Library · Level 3",cat:"library",seats:12,noise:"low",dist:180,pos:{x:255,y:115},reported:"4 min ago"},
+  {id:2,name:"Study Room SR-101",cat:"study_room",seats:6,noise:"low",dist:85,pos:{x:140,y:58},reported:"12 min ago"},
+  {id:3,name:"ELEC Tutorial Room 304",cat:"tutorial",seats:24,noise:"low",dist:295,pos:{x:48,y:252},emptyFor:45},
+  {id:4,name:"Law Library · Ground Floor",cat:"library",seats:8,noise:"medium",dist:380,pos:{x:342,y:252},reported:"7 min ago"},
+  {id:5,name:"DECO Lab 201",cat:"tutorial",seats:18,noise:"low",dist:250,pos:{x:254,y:252},emptyFor:80},
+  {id:6,name:"The Quad · East Benches",cat:"outdoor",seats:15,noise:"medium",dist:148,pos:{x:145,y:252},reported:"3 min ago"},
+  {id:7,name:"Study Room SR-205",cat:"study_room",seats:4,noise:"high",dist:108,pos:{x:253,y:155},reported:"25 min ago"},
+  {id:8,name:"Victoria Park · Tables",cat:"outdoor",seats:20,noise:"low",dist:540,pos:{x:292,y:347},reported:"18 min ago"},
+];
+const CAT={
+  library:   {l:"Library",      dot:"#1156AB",bg:"#E8F0FD",tc:"#1156AB",icon:"ti-book-2"},
+  study_room:{l:"Study Room",   dot:"#266030",bg:"#E8F5EA",tc:"#266030",icon:"ti-door"},
+  tutorial:  {l:"Scheduled",    dot:"#B85A00",bg:"#FFF3E0",tc:"#B85A00",icon:"ti-school"},
+  outdoor:   {l:"Outdoor",      dot:"#0A7B68",bg:"#E0F5F1",tc:"#0A7B68",icon:"ti-trees"},
+};
+const NOISE={
+  low:   {l:"Quiet",    cls:"lo",icon:"ti-volume"},
+  medium:{l:"Moderate", cls:"md",icon:"ti-volume-2"},
+  high:  {l:"Loud",     cls:"hi",icon:"ti-volume-3"},
+};
+const USER={x:197,y:200};
+let acat="all";
+
+function showToast(msg){
+  const t=document.getElementById("toast");
+  t.textContent=msg;t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"),2400);
+}
+
+function renderList(){
+  const fl=LOCS.filter(l=>acat==="all"||l.cat===acat).sort((a,b)=>a.dist-b.dist);
+  document.getElementById("lcnt").textContent=`${fl.length} spaces found · sorted by distance`;
+  document.getElementById("cards").innerHTML=fl.map(l=>{
+    const c=CAT[l.cat],n=NOISE[l.noise],sch=l.cat==="tutorial";
+    const extra=sch&&l.emptyFor
+      ?`<span class="mi warn"><i class="ti ti-clock" style="font-size:12px" aria-hidden="true"></i>Free ${l.emptyFor} min</span>`
+      :l.reported?`<span class="mi"><i class="ti ti-user-check" style="font-size:12px" aria-hidden="true"></i>${l.reported}</span>`:"";
+    return `<div class="card" data-id="${l.id}">
+      <div class="ctop">
+        <div style="flex:1">
+          <div class="cname">${l.name}</div>
+          <span class="badge" style="background:${c.bg};color:${c.tc}"><i class="ti ${c.icon}" style="font-size:11px" aria-hidden="true"></i>${c.l}</span>
+          ${sch?'<span style="font-size:10px;color:#9CA3AF;margin-left:5px">via schedule</span>':''}
+        </div>
+        <div class="cdist"><i class="ti ti-map-pin" style="font-size:11px" aria-hidden="true"></i>${l.dist}m</div>
+      </div>
+      <div class="cmeta">
+        <span class="mi"><i class="ti ti-armchair" style="font-size:12px" aria-hidden="true"></i><b>${l.seats}</b>&nbsp;seats</span>
+        <span class="mi ${n.cls}"><i class="ti ${n.icon}" style="font-size:12px" aria-hidden="true"></i>${n.l}</span>
+        ${extra}
+      </div>
+      <div class="cnav">Navigate <i class="ti ti-arrow-right" style="font-size:12px" aria-hidden="true"></i></div>
+    </div>`;
+  }).join("");
+  document.querySelectorAll(".card").forEach(c=>c.addEventListener("click",()=>goMap(+c.dataset.id)));
+}
+
+function goMap(id){
+  const l=LOCS.find(x=>x.id===id);if(!l)return;
+  const c=CAT[l.cat],n=NOISE[l.noise],sch=l.cat==="tutorial";
+  document.getElementById("mdst").textContent=l.name;
+  document.getElementById("mdist").textContent=l.dist+"m away";
+  document.getElementById("sname").textContent=l.name;
+  document.getElementById("sbadge").innerHTML=`<span class="badge" style="background:${c.bg};color:${c.tc}"><i class="ti ${c.icon}" style="font-size:11px" aria-hidden="true"></i>${c.l}</span>${sch?'<span style="font-size:10px;color:#9CA3AF;margin-left:5px">from university schedule</span>':''}`;
+  document.getElementById("smeta").innerHTML=`
+    <span class="mi"><i class="ti ti-armchair" style="font-size:13px" aria-hidden="true"></i><b>${l.seats}</b>&nbsp;seats</span>
+    <span class="mi ${n.cls}"><i class="ti ${n.icon}" style="font-size:13px" aria-hidden="true"></i>${n.l}</span>
+    <span class="mi"><i class="ti ti-map-pin" style="font-size:13px" aria-hidden="true"></i>${l.dist}m</span>
+    ${l.emptyFor?`<span class="mi warn"><i class="ti ti-clock" style="font-size:13px" aria-hidden="true"></i>Free ${l.emptyFor} min</span>`:""}
+    ${l.reported?`<span class="mi"><i class="ti ti-user-check" style="font-size:13px" aria-hidden="true"></i>Updated ${l.reported}</span>`:""}
+  `;
+  document.getElementById("supd").style.display=sch?"none":"flex";
+  const mx=(USER.x+l.pos.x)/2;
+  const r=document.getElementById("route");
+  r.setAttribute("d",`M${USER.x},${USER.y} L${mx},${USER.y} L${mx},${l.pos.y} L${l.pos.x},${l.pos.y}`);
+  r.style.opacity="1";r.style.stroke=c.dot;
+  document.getElementById("pulse").style.opacity="1";
+  const dm=document.getElementById("dest");
+  dm.setAttribute("transform",`translate(${l.pos.x},${l.pos.y})`);
+  dm.style.opacity="1";
+  document.getElementById("dc").style.fill=c.dot;
+  document.getElementById("ds").textContent=l.seats;
+  document.getElementById("odots").innerHTML=LOCS.filter(x=>x.id!==id).map(x=>
+    `<circle cx="${x.pos.x}" cy="${x.pos.y}" r="7" fill="${CAT[x.cat].dot}" stroke="#fff" stroke-width="1.5" opacity=".55"/>`
+  ).join("");
+  document.getElementById("pg-list").classList.remove("on");
+  document.getElementById("pg-map").classList.add("on");
+}
+
+function goBack(){
+  document.getElementById("pg-map").classList.remove("on");
+  document.getElementById("pg-list").classList.add("on");
+  document.getElementById("route").style.opacity="0";
+  document.getElementById("dest").style.opacity="0";
+  document.getElementById("pulse").style.opacity="0";
+  document.getElementById("odots").innerHTML="";
+}
+
+document.getElementById("backbtn").addEventListener("click", goBack);
+document.getElementById("frow").addEventListener("click",e=>{
+  const ch=e.target.closest(".chip");if(!ch)return;
+  document.querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));
+  ch.classList.add("on");acat=ch.dataset.cat;renderList();
+});
+document.getElementById("addbtn").addEventListener("click",()=>document.getElementById("overlay").classList.add("show"));
+document.getElementById("overlay").addEventListener("click",e=>{if(e.target.id==="overlay")document.getElementById("overlay").classList.remove("show")});
+["lo","md","hi"].forEach(k=>{
+  document.getElementById("n"+k).addEventListener("click",function(){
+    document.querySelectorAll(".nopt").forEach(n=>{n.className="nopt"});
+    this.classList.add("n"+k);
+  });
+});
+document.getElementById("sbtn").addEventListener("click",()=>{
+  document.getElementById("overlay").classList.remove("show");
+  showToast("✓ Space reported — thank you!");
+});
+document.getElementById("supd").addEventListener("click",()=>showToast("✓ Info updated!"));
+renderList();
+</script>
